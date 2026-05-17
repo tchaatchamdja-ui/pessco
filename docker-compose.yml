@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5050:5050"
+    environment:
+      - FLASK_ENV=${FLASK_ENV:-production}
+      - SECRET_KEY=${SECRET_KEY}
+      - DATABASE_URL=${DATABASE_URL:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:5050}
+    volumes:
+      - ./uploads:/app/uploads
+      - ./pessco.db:/app/pessco.db
+    restart: unless-stopped

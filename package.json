@@ -1,0 +1,10 @@
+{
+  "name": "pessco-frontend",
+  "private": true,
+  "scripts": {
+    "build": "esbuild modules/execution/static/js/app.js --bundle --minify --outfile=modules/execution/static/js/app.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

@@ -1,0 +1,12 @@
+.env
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.git/
+audit-output/
+uploads/
+node_modules/
+*.docx
+*.png

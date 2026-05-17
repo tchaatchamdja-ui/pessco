@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PESSCO - Connexion</title>
+    <link rel="stylesheet" href="/modules/profil_risque/static/css/styles.css">
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <div class="login-bg-elements">
+            <div class="login-plane login-plane-1">&#9992;</div>
+            <div class="login-plane login-plane-2">&#9992;</div>
+            <div class="login-plane login-plane-3">&#9992;</div>
+            <div class="login-cloud login-cloud-1">&#9729;</div>
+            <div class="login-cloud login-cloud-2">&#9729;</div>
+            <div class="login-cloud login-cloud-3">&#9729;</div>
+        </div>
+        <div class="login-card-wrapper">
+            <div class="login-card">
+                <div class="login-header">
+                    <svg class="login-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="40" r="38" stroke="var(--primary)" stroke-width="3" fill="var(--bg)"/>
+                        <path d="M25 50 L40 20 L55 50 Z" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+                        <circle cx="40" cy="38" r="6" fill="var(--primary)" opacity="0.2"/>
+                        <text x="40" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="800" font-size="10" fill="var(--primary)">AAC</text>
+                    </svg>
+                    <h1 id="loginTitle">PESSCO</h1>
+                    <h2 id="loginSubtitle">Surveillance Continue</h2>
+                    <p class="subtitle" id="loginDesc">AAC / URSAC</p>
+                </div>
+
+                <div class="login-error" id="loginError"></div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email" id="labelEmail">Utilisateur / Email</label>
+                        <input type="text" id="email" name="email" required autocomplete="username" placeholder="Admin">
+                    </div>
+                    <div class="form-group">
+                        <label for="password" id="labelPassword">Mot de passe</label>
+                        <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="********">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="loginBtn" style="margin-top:0.5rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <span>Se connecter</span>
+                    </button>
+                </form>
+
+                <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:1.5rem;">
+                    <div class="theme-selector" style="background:rgba(0,0,0,0.06);">
+                        <div class="theme-dot active" data-theme="blue-dark" onclick="setLoginTheme('blue-dark')" title="Blue Dark"></div>
+                        <div class="theme-dot" data-theme="orange-dark" onclick="setLoginTheme('orange-dark')" title="Orange"></div>
+                        <div class="theme-dot" data-theme="violet" onclick="setLoginTheme('violet')" title="Violet"></div>
+                        <div class="theme-dot" data-theme="green" onclick="setLoginTheme('green')" title="Green"></div>
+                        <div class="theme-dot" data-theme="grey" onclick="setLoginTheme('grey')" title="Grey"></div>
+                    </div>
+                    <div class="lang-selector" style="margin-left:0.5rem;">
+                        <button class="lang-btn active" onclick="setLoginLang('fr')" style="color:var(--primary);">FR</button>
+                        <button class="lang-btn" onclick="setLoginLang('en')" style="color:var(--text-muted);">EN</button>
+                        <button class="lang-btn" onclick="setLoginLang('pt')" style="color:var(--text-muted);">PT</button>
+                    </div>
+                </div>
+            </div>
+            <div class="login-footer" id="loginFooter">&copy; 2026 UEMOA / URSAC</div>
+        </div>
+    </div>
+
+    <script>
+    const loginTranslations = {
+        fr: { title:'PESSCO', subtitle:'Surveillance Continue', desc:'AAC / URSAC',
+              email:'Utilisateur / Email', password:'Mot de passe', btn:'Se connecter',
+              error:'Identifiants incorrects', footer:'&copy; 2026 UEMOA / URSAC' },
+        en: { title:'PESSCO', subtitle:'Continuous Surveillance', desc:'AAC / URSAC',
+              email:'Username / Email', password:'Password', btn:'Sign in',
+              error:'Invalid credentials', footer:'&copy; 2026 UEMOA / URSAC' },
+        pt: { title:'PESSCO', subtitle:'Vigilância Contínua', desc:'AAC / URSAC',
+              email:'Utilizador / Email', password:'Senha', btn:'Entrar',
+              error:'Credenciais inválidas', footer:'&copy; 2026 UEMOA / URSAC' }
+    };
+
+    function setLoginTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('.theme-dot').forEach(d => {
+            d.classList.toggle('active', d.dataset.theme === theme);
+        });
+        localStorage.setItem('pr_theme', theme);
+    }
+
+    function setLoginLang(lang) {
+        const t = loginTranslations[lang] || loginTranslations.fr;
+        document.getElementById('loginTitle').textContent = t.title;
+        document.getElementById('loginSubtitle').textContent = t.subtitle;
+        document.getElementById('loginDesc').textContent = t.desc;
+        document.getElementById('labelEmail').textContent = t.email;
+        document.getElementById('labelPassword').textContent = t.password;
+        document.getElementById('loginBtn').querySelector('span').textContent = t.btn;
+        document.getElementById('loginFooter').innerHTML = t.footer;
+        document.querySelectorAll('.lang-btn').forEach(b => {
+            b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang);
+            b.style.color = b.classList.contains('active') ? 'var(--primary)' : 'var(--text-muted)';
+        });
+        localStorage.setItem('pr_lang', lang);
+        window._loginLang = lang;
+    }
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        const errEl = document.getElementById('loginError');
+        errEl.style.display = 'none';
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                const t = loginTranslations[window._loginLang || 'fr'];
+                errEl.textContent = t.error;
+                errEl.style.display = 'block';
+                return;
+            }
+            localStorage.setItem('pr_token', data.token);
+            localStorage.setItem('pr_user', JSON.stringify(data.user));
+            window.location.href = '/';
+        } catch (err) {
+            errEl.textContent = 'Erreur de connexion au serveur';
+            errEl.style.display = 'block';
+        }
+    }
+
+    // Init
+    const savedTheme = localStorage.getItem('pr_theme') || 'blue-dark';
+    setLoginTheme(savedTheme);
+    const savedLang = localStorage.getItem('pr_lang') || 'fr';
+    setLoginLang(savedLang);
+
+    // Redirect if already logged in
+    if (localStorage.getItem('pr_token')) {
+        window.location.href = '/';
+    }
+    </script>
+</body>
+</html>
